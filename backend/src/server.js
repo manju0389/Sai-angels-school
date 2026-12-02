@@ -9,7 +9,7 @@ import session from "express-session";
 import MongoStore from "connect-mongo";
 import { fileURLToPath } from "url";
 
-// Existing school API routes
+// School API routes
 import achievementRoutes from "./routes/achievementRoutes.js";
 import workinghoursRoutes from "./routes/workinghoursRoutes.js";
 import videogalleryRoutes from "./routes/videogalleryRoutes.js";
@@ -20,7 +20,7 @@ import photogalleryRoutes from "./routes/photogalleryRoutes.js";
 import cbseDocumentRoutes from "./routes/cbseDocumentRoutes.js";
 import HomeRoutes from "./routes/HomeRoutes.js";
 
-// Authentication route
+// Authentication
 import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
@@ -28,10 +28,10 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Render runs the application behind a proxy
+// Render proxy
 app.set("trust proxy", 1);
 
-// Required environment variables
+// Environment validation
 if (!process.env.MONGODB_URI) {
   throw new Error("MONGODB_URI is missing");
 }
@@ -40,20 +40,47 @@ if (!process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET is missing");
 }
 
+// Allowed frontend domains
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://sai-angels-school-frontend.onrender.com",
+  "https://www.saiangelsinstitutions.com",
+  "https://saiangelsinstitutions.com",
+];
+
 // CORS configuration
 app.use(
   cors({
-    origin: "https://sai-angels-school-frontend.onrender.com",
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header (e.g. server-to-server)
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      console.log("Blocked CORS origin:", origin);
+      return callback(null, false);
+    },
     credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type"],
+    methods: [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS",
+    ],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+    ],
+    optionsSuccessStatus: 204,
   })
 );
 
-// Parse JSON request bodies
+// Request body parsing
 app.use(express.json({ limit: "20kb" }));
 
-// Store sessions in MongoDB
+// MongoDB session configuration
 app.use(
   session({
     name: "sa_admin_session",
@@ -77,16 +104,31 @@ app.use(
   })
 );
 
-// Serve uploaded images
+// Uploaded images
 app.use(
   "/uploads",
   express.static(path.join(__dirname, "../uploads"))
 );
 
-// Authentication APIs
+// Health check
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Sai Angels School API is running",
+  });
+});
+
+app.get("/api/health", (req, res) => {
+  res.json({
+    success: true,
+    message: "Backend API is working",
+  });
+});
+
+// Authentication API
 app.use("/api/auth", authRoutes);
 
-// Existing school APIs
+// School APIs
 app.use("/api/achievements", achievementRoutes);
 
 app.use("/api/home", HomeRoutes);
@@ -126,23 +168,24 @@ app.use(
   cbseDocumentRoutes
 );
 
-// Backend health check
-app.get("/", (req, res) => {
-  res.json({ message: "API is running..." });
-});
-
-// Start server only after MongoDB connects
+// Start server after MongoDB connection
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {
   await connectDB();
 
   app.listen(PORT, () => {
+    console.log("--------------------------------");
+    console.log("Sai Angels School Backend");
     console.log(`Server running on port ${PORT}`);
+    console.log("MongoDB connected");
+    console.log("CORS configured for:");
+    allowedOrigins.forEach((origin) => console.log(origin));
+    console.log("--------------------------------");
   });
 }
 
 startServer().catch((error) => {
-  console.error("Server startup failed:", error.message);
+  console.error("Server startup failed:", error);
   process.exit(1);
 });
