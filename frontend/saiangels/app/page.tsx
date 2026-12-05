@@ -1,3 +1,6 @@
+
+import type { Metadata } from "next";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -14,8 +17,7 @@ import SchoolTestinomial from "@/components/SchoolTestinomial";
 import RecentNews from "@/components/RecentNews";
 import ToughtDay from "@/components/ToughtDay";
 
-
-{/* Homepage SEO Metadata /*}
+// Homepage SEO Metadata
 export const metadata: Metadata = {
   title: "Best CBSE School in Chikmagalur | Sai Angels School",
 
@@ -79,6 +81,7 @@ export const metadata: Metadata = {
       index: true,
       follow: true,
     },
+  },
 };
 
 export default function Home() {
