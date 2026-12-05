@@ -15,7 +15,7 @@ import RecentNews from "@/components/RecentNews";
 import ToughtDay from "@/components/ToughtDay";
 
 
-// Homepage SEO Metadata
+{/* Homepage SEO Metadata /*}
 export const metadata: Metadata = {
   title: "Best CBSE School in Chikmagalur | Sai Angels School",
 
