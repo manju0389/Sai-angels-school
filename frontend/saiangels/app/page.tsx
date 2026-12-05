@@ -14,6 +14,74 @@ import SchoolTestinomial from "@/components/SchoolTestinomial";
 import RecentNews from "@/components/RecentNews";
 import ToughtDay from "@/components/ToughtDay";
 
+
+// Homepage SEO Metadata
+export const metadata: Metadata = {
+  title: "Best CBSE School in Chikmagalur | Sai Angels School",
+
+  description:
+    "Sai Angels School, Chikmagalur, provides quality CBSE education, experienced teachers, excellent campus facilities and holistic development for students.",
+
+  keywords: [
+    "Sai Angels School",
+    "Best CBSE School in Chikmagalur",
+    "CBSE Schools in Chikmagalur",
+    "Top Schools in Chikmagalur",
+    "English Medium School in Chikmagalur",
+    "Best Boarding School in Chikmagalur",
+    "Quality Education in Chikmagalur",
+    "Sai Angels CBSE School",
+  ],
+
+  authors: [
+    {
+      name: "Sai Angels School",
+    },
+  ],
+
+  alternates: {
+    canonical: "https://www.saiangelsschool.com/",
+  },
+
+  openGraph: {
+    title: "Best CBSE School in Chikmagalur | Sai Angels School",
+
+    description:
+      "Discover quality CBSE education, experienced teachers, modern campus facilities and holistic student development at Sai Angels School, Chikmagalur.",
+
+    url: "https://www.saiangelsschool.com/",
+    siteName: "Sai Angels School",
+    locale: "en_IN",
+    type: "website",
+
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Sai Angels School - Best CBSE School in Chikmagalur",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Sai Angels School | Best CBSE School in Chikmagalur",
+    description:
+      "Quality CBSE education and holistic student development at Sai Angels School, Chikmagalur.",
+    images: ["/og-image.jpg"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+};
+
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
