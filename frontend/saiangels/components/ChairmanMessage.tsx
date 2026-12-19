@@ -12,29 +12,29 @@ const values = [
     title: "MOTTO",
     subtitle: "SAY YES TO SERVICE BEFORE SELF",
     description:
-      "Our motto reflects the values of dedication, kindness, and service that guide every learner towards a meaningful future.",
+      "Our motto inspires dedication, kindness, and service for a meaningful future.",
     icon: FaGraduationCap,
     iconColor: "text-green-600",
     iconBg: "bg-green-100",
     accent: "bg-green-400",
-     image: "/images/images.jfif",
+     image: "/images/images.jpg",
   },
   {
     title: "VISION",
     subtitle: "SAY YES TO EDUCATION FOR A BETTER FUTURE",
     description:
-      "We aim to nurture confident, disciplined, creative, and responsible students through quality education and holistic development.",
+      "We nurture confident, creative, disciplined, and responsible students through quality education.",
     icon: FaBookOpen,
     iconColor: "text-blue-600",
     iconBg: "bg-blue-100",
     accent: "bg-yellow-400",
-     image: "/images/image3.webp",
+     image: "/images/image3.jpg",
   },
   {
     title: "MISSION",
     subtitle: "SAY YES TO CHILD-CENTRIC EDUCATION",
     description:
-      "Our mission is to provide a supportive learning environment that inspires curiosity, builds character, and develops every child's potential.",
+      "We create a supportive environment that inspires curiosity, builds character, and nurtures every child's potential.",
     icon: FaBullseye,
     iconColor: "text-emerald-600",
     iconBg: "bg-emerald-100",
@@ -283,7 +283,7 @@ export default function ChairmanMessage() {
           {/* Main Image */}
           <div className="relative z-10 h-[360px] overflow-hidden rounded-[1.75rem] bg-slate-100 shadow-2xl sm:h-[480px] sm:rounded-[2rem]">
             <img
-              src="/images/chairman.jpg"
+              src="/images/principal.jpg"
               alt="Principal of Sai Angels School"
               className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
             />
