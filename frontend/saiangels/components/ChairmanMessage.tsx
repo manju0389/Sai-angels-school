@@ -212,7 +212,7 @@ export default function ChairmanMessage() {
               <img
     src={item.image}
     alt={`$DIL0 - Sai Angels Schools`}
-    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+    className="w-full object-cover transition-transform duration-700 group-hover:scale-110"
   />
     
               </div>
