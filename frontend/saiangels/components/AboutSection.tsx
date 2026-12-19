@@ -56,11 +56,6 @@ export default function AboutSection() {
               />
             </div>
 
-            {/* Secondary Image */}
-            <div className="absolute -bottom-1 right-0 z-20 h-40 w-44 overflow-hidden rounded-bl-[55px] rounded-tr-[55px] border-[6px] border-white shadow-xl sm:h-52 sm:w-60">
-              <img src="/images/best-school-Kukatpally.webp" alt="Students enjoying classroom activities" className="w-full" />
-            </div>
-
             {/* Decorative Dots */}
             <div className="absolute bottom-0 left-1/4 z-0 grid grid-cols-6 gap-2">
               {Array.from({ length: 18 }).map((_, index) => (
