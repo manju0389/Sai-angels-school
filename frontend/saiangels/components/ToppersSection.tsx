@@ -97,7 +97,7 @@ export default function ToppersSection() {
                     <img
                       src={student.poster}
                       alt={`${student.name} achievement poster`}
-                      className="aspect-[3/3.15] w-full object-cover"
+                      className="aspect-[3/4] w-full object-cover"
                       loading="lazy"
                     />
                   </div>
