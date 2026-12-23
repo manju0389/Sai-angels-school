@@ -2,16 +2,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Sai Angels Schools | Chikmagalur",
+  title: "Sai Angels Schools - contactus | Chikmagalur",
   description: "Contact Little Sai Angels Pre School, Sai Angels School, Sai Angels Boarding Home, and Sai Cherubs International in Chikmagalur, Karnataka.",
-  keywords: ["Sai Angels School Chikmagalur", "preschool in Chikmagalur", "schools in Chikmagalur",
-    "Sai Cherubs International", "Sai Angels Boarding Home", "contact Sai Angels School",
+  keywords: ["Sai Angels School Chikmagalur", "school in Chikmagalur", "schools in Chikmagalur",
+    "cbse schools in Chikmagalur Karnataka", "best school in Chikmagalur", "Boarding school in Chikmagalur",
   ],
   alternates: {
     canonical: "https://www.saiangelsinstitutions.com/contact",
   },
   openGraph: {
-    title: "Contact Sai Angels Schools | Chikmagalur",
+    title: "Sai Angels Schools - contactus | Chikmagalur",
     description: "Find addresses and contact numbers for Sai Angels schools in Chikmagalur.",
     url: "https://www.saiangelsinstitutions.com/contact", siteName: "Sai Angels Schools", type: "website",
     images: [
@@ -50,12 +50,83 @@ const contacts = [
   },
 ];
 
+
+// STRUCTURED DATA FOR SEO
+const schoolSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "School",
+      "@id": "https://www.saiangelsinstitutions.com/#sai-angels",
+      name: "Sai Angels School",
+      url: "https://www.saiangelsinstitutions.com/",
+      telephone: ["+91-9632315633", "+91-8277522020"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Srigapura, Malalur Post",
+        addressLocality: "Chikmagalur",
+        postalCode: "577133",
+        addressRegion: "Karnataka",
+        addressCountry: "IN",
+      },
+    },
+    {
+      "@type": "School",
+      name: "Little Sai Angels Pre School",
+      telephone: "+91-826223729",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Chokkanna Street",
+        addressLocality: "Chikmagalur",
+        postalCode: "577101",
+        addressRegion: "Karnataka",
+        addressCountry: "IN",
+      },
+    },
+    {
+      "@type": "School",
+      name: "Sai Angels Boarding Home",
+      telephone: ["+91-9916068002", "+91-9731361473"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Srigapura, Malalur Post",
+        addressLocality: "Chikmagalur",
+        postalCode: "577133",
+        addressRegion: "Karnataka",
+        addressCountry: "IN",
+      },
+    },
+    {
+      "@type": "School",
+      name: "Sai Cherubs International",
+      telephone: ["+91-9148594659", "+91-8262233659"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Jayanagar, Behind Cafe Coffee Day",
+        addressLocality: "Chikmagalur",
+        postalCode: "577101",
+        addressRegion: "Karnataka",
+        addressCountry: "IN",
+      },
+    },
+  ],
+};
+
 export default function ContactPage() {
   return (
+    <>
+    {/* GOOGLE STRUCTURED DATA */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schoolSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+
     <main className="min-h-screen bg-[#f9f7f7]">
       {/* Hero Banner */}
       <section className="w-full">
-        <img src="/images/contact-banner.jpg" alt="Sai Angels Schools, Chikmagalur" className="block h-auto max-h-[450px] w-full object-cover" />
+        <img src="/images/contact-banner.jpg" alt="contactbanner" className="block h-auto max-h-[450px] w-full object-cover" />
       </section>
 
       {/* Page Heading */}
@@ -120,5 +191,6 @@ export default function ContactPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }
