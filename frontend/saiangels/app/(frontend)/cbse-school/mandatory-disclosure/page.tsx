@@ -8,8 +8,7 @@ export const dynamic = "force-dynamic";
 
 // SEO metadata for the Mandatory Disclosure page.
 export const metadata: Metadata = {
-  title:
-    "Mandatory Disclosure | Best CBSE School in Chikmagalur | Top Boarding & PU College",
+  title:"Sai Angels Schools - Mandatory Disclosure | Best CBSE School in Chikmagalur | Top Boarding & PU College",
   description:
     "View the Mandatory Disclosure of our institution, offering primary education, PU college, boarding facilities, and a world-class campus in Chikmagalur.",
   keywords: [
@@ -17,8 +16,6 @@ export const metadata: Metadata = {
     "Best CBSE School in Chikmagalur",
     "Top CBSE School in Chikmagalur",
     "Best Boarding School in Chikmagalur",
-    "Best PU College in Chikmagalur",
-    "Top PU College in Chikmagalur",
     "Best Primary School in Chikmagalur",
     "Best Campus in Chikmagalur",
   ],
