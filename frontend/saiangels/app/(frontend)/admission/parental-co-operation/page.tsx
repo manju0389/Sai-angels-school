@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { FaArrowRight } from "react-icons/fa";
 
 export const metadata: Metadata = {
-  title: "Parental Co-Operation | Sai Angels Schools",
+  title: "Sai Angels Schools - Parental Co-Operation | Top CBSE School in Chikmagalur",
   description: "Learn how parents can support children's learning, independence, hygiene, social skills, creativity, and school readiness at Sai Angels Schools, Chikmagalur.",
   keywords: [
     "parental cooperation", "parent guidelines", "school readiness",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     canonical: "https://www.saiangelsinstitutions.com/parental-cooperation",
   },
   openGraph: {
-    title: "Parental Co-Operation | Sai Angels Schools",
+    title: "Sai Angels Schools - Parental Co-Operation | Top CBSE School in Chikmagalur",
     description: "Helpful guidelines for parents to prepare children for school and encourage learning at home.",
     url: "https://www.saiangelsinstitutions.com/parental-cooperation",
     siteName: "Sai Angels Schools", type: "website",

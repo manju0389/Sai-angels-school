@@ -2,13 +2,11 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "School Transport | Sai Angels School, Chikmagalur",
-  description:
-    "Sai Angels School provides safe and reliable transport facilities across Chikmagalur with experienced staff, well-maintained buses, and hygienic food services. One of the best CBSE schools in Chikmagalur.",
+  title: "Sai Angels Schools - Transport | Chikmagalur",
+  description:"Sai Angels School provides safe and reliable transport facilities across Chikmagalur with experienced staff, well-maintained buses, and hygienic food services. One of the best CBSE schools in Chikmagalur.",
   
     keywords: [
     "Chikmagalur best school", "Top CBSE School in Chikmagalur", "Best Boarding School in Chikmagalur",
-    "Best PU College in Chikmagalur", "Top PU College in Chikmagalur",
     "Best Primary School in Chikmagalur", "Best Campus in Chikmagalur",
     "School Transport Chikmagalur", "CBSE School Bus Facility"
   ],
@@ -18,22 +16,31 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Sai Angels School | About Us",
-    description:
-      "Discover Sai Angels School, one of the leading CBSE schools in Chikmagalur, dedicated to academic excellence and holistic education.",
+    title: "Sai Angels Schools - Transport | Chikmagalur",
+    description:"Sai Angels School provides safe and reliable transport facilities across Chikmagalur with experienced staff, well-maintained buses, and hygienic food services. One of the best CBSE schools in Chikmagalur.",
     url: "https://www.saiangelsschool.com/admission/transport",
     siteName: "Sai Angels School",
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "https://www.saiangelsinstitutions.com/images/banner16.jpg", alt: "Transportation",
+      },
+    ],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
+
 
 export default function TransportPage() {
   return (
     <main className="min-h-screen bg-[#f9f7f7]">
       {/* Hero Banner */}
       <section className="w-full">
-        <Image src="/images/banner16.jpg" alt="Sai Angels School Transport" width={1920} height={500} className="h-72 w-full object-cover" />
+        <Image src="/images/banner16.jpg" alt="Transportation" width={1920} height={500} className="h-72 w-full object-cover" />
       </section>
 
       {/* Transport Content */}

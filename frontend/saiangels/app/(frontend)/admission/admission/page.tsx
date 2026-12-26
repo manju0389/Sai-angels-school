@@ -3,24 +3,23 @@ import type { Metadata } from "next";
 import AdmissionEnquiryForm from "@/components/AdmissionForm";
 
 export const metadata: Metadata = {
-  title: "Admission | Sai Angels Schools, Chikmagalur",
+  title: "Sai Angels Schools - Admission | Chikmagalur",
   description: "Learn about admission guidelines for Little Sai Angels Pre School, Sai Angels School, Sai Angels Boarding Home, and Sai Cherubs International in Chikmagalur, Karnataka.",
-  keywords: ["Sai Angels School Chikmagalur", "Preschool in Chikmagalur", "Schools in Chikmagalur",
-    "Sai Cherubs International", "Sai Angels Boarding Home", "Sai Angels School Admission",
+  keywords: ["Sai Angels School Chikmagalur", "Schools in Chikmagalur", "Sai Angels School Admission",
   ],
   alternates: {
     canonical:
       "https://www.saiangelsinstitutions.com/admission/admission",
   },
   openGraph: {
-    title: "Admission | Sai Angels Schools, Chikmagalur",
+    title: "Sai Angels Schools - Admission | Chikmagalur",
     description: "Explore school, PU College, and boarding home admission guidelines at Sai Angels Institutions, Chikmagalur.",
     url: "https://www.saiangelsinstitutions.com/admission/admission",
     siteName: "Sai Angels Schools",
     type: "website",
     images: [
       {
-        url: "https://www.saiangelsinstitutions.com/images/banner15.jpg", alt: "Sai Angels School, Chikmagalur",
+        url: "https://www.saiangelsinstitutions.com/images/banner15.jpg", alt: "Admission",
       },
     ],
   },
@@ -34,7 +33,7 @@ export default function AdmissionPage() {
   return (
     <main className="min-h-screen bg-[#f9f7f7]">
       <section className="w-full">
-        <img src="/images/banner15.jpg" alt="Sai Angels School, Chikmagalur" className="h-auto w-full object-cover"/>
+        <img src="/images/banner15.jpg" alt="Admission" className="h-auto w-full object-cover"/>
       </section>
 
       <section className="container mx-auto px-4 py-6">
